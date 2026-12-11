@@ -4,12 +4,13 @@ import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
 import MembershipPlans from '../../../components/platform/MembershipPlans.astro';
 import { courses } from '../../../data/courses';
 import { lessonsFor } from '../../../data/lessons';
-import { topicTitle } from '../../../utils/topics';
+import { topicBySlug } from '../../../data/topics';
 
 export function getStaticPaths() {
   return courses.map((course) => ({ params: { slug: course.slug }, props: { course } }));
 }
 const { course } = Astro.props;
+const topicTitle = (slug: string) => topicBySlug(slug)?.title ?? slug;
 const ls = lessonsFor(course.slug);
 ---
 <BaseLayout title={course.title} description={course.description}>
