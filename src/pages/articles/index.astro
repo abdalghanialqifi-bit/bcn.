@@ -3,7 +3,10 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import TopicCard from '../../components/edu/TopicCard.astro';
-import { accentOf, topicTitle } from '../../utils/topics';
+import { topicBySlug } from '../../data/topics';
+
+const topicTitle = (slug: string) => topicBySlug(slug)?.title ?? slug;
+const accentOf = (slug: string) => topicBySlug(slug)?.accent ?? 'green';
 
 const entries = (await getCollection('articles', (e) => !e.data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
